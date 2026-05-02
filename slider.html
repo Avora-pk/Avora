@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Card UI</title>
+
+<style>
+:root {
+    --primary: #8b5fbf;
+    --primary-dark: #6d3f9e;
+    --bg-primary: #f1e9ff;
+    --white: #ffffff;
+    --dark: #2d1b4e;
+    --text-light: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--bg-primary);
+    padding: 20px;
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* LEFT BIG CARD */
+.main-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* IMAGE SLIDER */
+.slider {
+    position: relative;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TEXT OVERLAY */
+.overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: var(--dark);
+    background: rgba(255,255,255,0.8);
+    padding: 15px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.overlay h2 {
+    font-size: 22px;
+}
+
+.overlay p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* RIGHT CARDS */
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h4 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* WATCH IMAGE */
+.card img {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .overlay h2 {
+        font-size: 18px;
+    }
+}
+
+
+
+
+body {
+  font-family: Arial;
+  background: #f3f3f3;
+}
+
+.top-picks {
+  width: 95%;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s ease;
+}
+
+.card {
+  flex: 0 0 calc(20% - 20px); /* 5 cards in row */
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.card p {
+  margin: 8px 0 5px;
+  font-weight: 500;
+}
+
+.stars {
+  color: orange;
+  font-size: 14px;
+}
+
+/* arrows */
+.nav {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.prev { left: -10px; }
+.next { right: -10px; }
+
+/* dots */
+.dots {
+  margin-top: 15px;
+}
+
+.dots span {
+  display: inline-block;
+  width: 20px;
+  height: 6px;
+  background: #ccc;
+  margin: 0 4px;
+  border-radius: 10px;
+}
+
+.dots .active {
+  background: #0d6efd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SLIDER -->
+    <div class="main-card">
+        <div class="slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330">
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91">
+            </div>
+
+            <div class="overlay">
+                <h2>WISTA WINTER 2022</h2>
+                <p>New Collection Available</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="side">
+        <div class="card">
+            <h4>Deal of the Day</h4>
+            <p>Up to 50% OFF</p>
+        </div>
+
+        <div class="card">
+            <h4>Best Men's Watches</h4>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<section class="top-picks">
+  <h2>✨ Top Picks ✨</h2>
+
+  <div class="slider">
+    <button class="nav prev">&#10094;</button>
+
+    <div class="track" id="track">
+
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180">
+        <p>Smart Ring</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180">
+        <p>Girls Bag</p>
+        <div class="stars">★★★★☆</div>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180">
+        <p>Woman Bag</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180">
+        <p>Organic Cotton Sheets</p>
+        <div class="stars">★★★★☆</div>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/300x180">
+        <p>HDTV Antenna</p>
+        <div class="stars">★★★★☆</div>
+      </div>
+
+    </div>
+
+    <button class="nav next">&#10095;</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+</section>
+
+
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function showSlide() {
+    slides.forEach((slide) => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+
+    index = (index + 1) % slides.length;
+}
+
+setInterval(showSlide, 3000);
+
+
+
+
+
+const track = document.getElementById("track");
+const cards = document.querySelectorAll(".card");
+const dotsContainer = document.getElementById("dots");
+
+let index = 0;
+const visible = 5;
+
+// dots create
+for (let i = 0; i < cards.length - visible + 1; i++) {
+  let dot = document.createElement("span");
+  if (i === 0) dot.classList.add("active");
+  dotsContainer.appendChild(dot);
+}
+
+const dots = document.querySelectorAll(".dots span");
+
+function update() {
+  const cardWidth = cards[0].offsetWidth + 20;
+  track.style.transform = `translateX(-${index * cardWidth}px)`;
+
+  dots.forEach(d => d.classList.remove("active"));
+  if (dots[index]) dots[index].classList.add("active");
+}
+
+// next
+document.querySelector(".next").onclick = () => {
+  if (index < cards.length - visible) index++;
+  else index = 0;
+  update();
+};
+
+// prev
+document.querySelector(".prev").onclick = () => {
+  if (index > 0) index--;
+  else index = cards.length - visible;
+  update();
+};
+
+// auto slide
+setInterval(() => {
+  if (index < cards.length - visible) index++;
+  else index = 0;
+  update();
+}, 3000);
+
+
+
+
+
+</script>
+
+</body>
+</html>

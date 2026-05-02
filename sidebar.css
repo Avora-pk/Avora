@@ -1,0 +1,255 @@
+:root{
+    --primary: #8b5fbf;
+    --dark: #2d1b4e;
+    --bg: #ffffff;
+    --soft: #f6f3ff;
+}
+
+/* =========================
+   DESKTOP (hidden)
+========================= */
+.menu-toggle,
+.sidebar{
+    display: none;
+}
+
+/* =========================
+   📱 MOBILE + TABLET (260px → 1024px)
+========================= */
+@media (min-width: 260px) and (max-width: 1024px){
+
+/* ☰ MENU BUTTON */
+.menu-toggle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    top: 15px;
+    right: 15px;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--bg);
+    color: var(--dark);
+
+    border-radius: 12px;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    z-index: 9999;
+
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+    border: 1px solid #eee;
+
+    transition: 0.3s ease;
+}
+
+.menu-toggle:hover{
+    transform: scale(1.05);
+    color: var(--primary);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar{
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    top: 0;
+    left: -300px;
+
+    width: 270px;
+    max-width: 85%;
+
+    height: 100vh;
+
+    background: var(--bg);
+
+    box-shadow: 10px 0 30px rgba(0,0,0,0.12);
+
+    transition: 0.35s ease;
+
+    z-index: 9998;
+
+    border-right: 1px solid #f0f0f0;
+
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* OPEN */
+.sidebar.active{
+    left: 0;
+}
+
+/* =========================
+   HEADER
+========================= */
+.sidebar-header{
+    padding: 16px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(135deg, #8b5fbf, #6d3f9e);
+    color: #fff;
+
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* CLOSE BTN */
+.close-btn{
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover{
+    transform: rotate(180deg);
+}
+
+/* =========================
+   LINKS
+========================= */
+.sidebar a{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 18px;
+
+    text-decoration: none;
+    color: var(--dark);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border-bottom: 1px solid #f7f7f7;
+
+    transition: 0.25s ease;
+
+    position: relative;
+}
+
+.sidebar a:hover{
+    background: var(--soft);
+    color: var(--primary);
+    padding-left: 24px;
+}
+
+/* LEFT LINE EFFECT */
+.sidebar a::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--primary);
+    transform: scaleY(0);
+    transition: 0.25s ease;
+}
+
+.sidebar a:hover::before{
+    transform: scaleY(1);
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+/* SLIDES */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* IMAGE */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* DARK OVERLAY */
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+/* TEXT */
+.content {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    color: #fff;
+    max-width: 500px;
+    z-index: 2;
+}
+
+.content h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #8b5fbf;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #6d3f9e;
+    transform: scale(1.05);
+}

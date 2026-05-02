@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sidebar.css">
+<title>Avora Store</title>
+
+<style>
+:root {
+    --primary: #8b5fbf;
+    --primary-dark: #6d3f9e;
+    --bg-primary: #f6f0ff;
+    --white: #ffffff;
+    --dark: #2d1b4e;
+    --text-light: #6b7280;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+}
+
+/* GRID */
+.products {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+}
+
+@media(max-width:480px){
+    .products { grid-template-columns: repeat(2,1fr); }
+}
+@media(min-width:481px) and (max-width:768px){
+    .products { grid-template-columns: repeat(3,1fr); }
+}
+@media(min-width:769px){
+    .products { grid-template-columns: repeat(4,1fr); }
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* BADGE */
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+/* IMAGE */
+.card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    background: #fafafa;
+}
+
+/* BODY */
+.card-body {
+    padding: 12px;
+}
+
+.title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.price {
+    color: var(--primary);
+    font-weight: bold;
+    margin: 6px 0;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 9px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+/* PAGINATION */
+.pagination {
+    text-align: center;
+    margin: 20px;
+}
+
+.pagination button {
+    margin: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #eee;
+}
+
+.pagination button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.pagination button:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 90vh;
+    padding: 60px;
+    background: linear-gradient(135deg, #f1e9ff, #ffffff);
+    gap: 40px;
+}
+
+/* LEFT */
+.hero-left {
+    flex: 1;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(139,95,191,0.15);
+    color: #8b5fbf;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    color: #2d1b4e;
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #8b5fbf;
+}
+
+.desc {
+    color: #6b7280;
+    max-width: 400px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #8b5fbf;
+    color: white;
+    border-radius: 120px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #6d3f9e;
+}
+
+/* RATING */
+.rating {
+    margin-top: 20px;
+    color: #2d1b4e;
+}
+
+/* RIGHT IMAGE */
+.hero-right {
+    flex: 1;
+}
+
+.hero-right img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    transition: 0.6s ease;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero {
+        flex-direction: column;
+        height: auto;
+        padding: 30px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-right img {
+        height: 250px;
+    }
+}
+.categories{
+    display:flex;
+    gap:10px;
+    padding:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.categories button{
+    padding:10px 16px;
+    border:none;
+    background:#eee;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:500;
+}
+
+.categories button.active{
+    background: var(--primary);
+    color:#fff;
+}
+
+.categories button:hover{
+    background: var(--primary-dark);
+    color:#fff;
+}
+
+:root{
+    --primary: #8b5fbf;
+    --dark: #2d1b4e;
+    --bg: #ffffff;
+    --soft: #f6f3ff;
+}
+
+/* 🚫 hidden on desktop */
+.menu-toggle,
+.sidebar{
+    display: none;
+}
+
+/* 📱 MOBILE + TABLET */
+@media (min-width: 365px) and (max-width: 1024px){
+
+/* =========================
+   ☰ ROYAL BUTTON
+========================= */
+.menu-toggle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    top: 18px;
+    right: 18px;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--bg);
+    color: var(--dark);
+
+    border-radius: 12px;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    z-index: 2000;
+
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+    border: 1px solid #eee;
+
+    transition: 0.3s ease;
+}
+
+.menu-toggle:hover{
+    transform: scale(1.05);
+    color: var(--primary);
+}
+
+/* =========================
+   📱 ROYAL SIDEBAR
+========================= */
+.sidebar{
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    top: 0;
+    left: -290px;
+
+    width: 270px;
+    height: 100%;
+
+    background: var(--bg);
+
+    box-shadow: 10px 0 30px rgba(0,0,0,0.08);
+
+    transition: 0.35s ease;
+    z-index: 1500;
+
+    border-right: 1px solid #f0f0f0;
+}
+
+/* open */
+.sidebar.active{
+    left: 0;
+}
+
+/* =========================
+   HEADER (ROYAL CLEAN)
+========================= */
+.sidebar-header{
+    padding: 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(135deg, #8b5fbf, #6d3f9e);
+    color: white;
+
+    font-weight: 600;
+    font-size: 15px;
+
+    letter-spacing: 0.5px;
+}
+
+/* close */
+.close-btn{
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover{
+    transform: rotate(180deg);
+}
+
+/* =========================
+   LINKS (CLEAN FLEX ALIGNMENT)
+========================= */
+.sidebar a{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    text-decoration: none;
+    color: var(--dark);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border-bottom: 1px solid #f7f7f7;
+
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+/* royal hover */
+.sidebar a:hover{
+    background: var(--soft);
+    color: var(--primary);
+    padding-left: 26px;
+}
+
+/* left indicator line */
+.sidebar a::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--primary);
+    transform: scaleY(0);
+    transition: 0.25s ease;
+}
+
+.sidebar a:hover::before{
+    transform: scaleY(1);
+}
+
+}
+</style>
+</head>
+
+<body>
+            <!-- 🏠 Navbar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    🛒 <span class="falak">Avora</span> 
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="card.html">Shop</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+
+
+<!-- ☰ Right Menu Button -->
+<div class="menu-toggle" id="menu-toggle">☰</div>
+
+<!-- 📱 Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span>🛒 Avora </span>
+        <div class="close-btn" id="close-btn">×</div>
+    </div>
+
+    <a href="index.html"> Home</a>
+    <a href="about.html">About</a>
+    <a href="card.html"> Shop</a>
+    <a href="contact.html"> Contact</a>
+</div>
+             
+       
+                
+               
+             
+            </div>
+        </nav>
+<section class="hero">
+
+    <!-- LEFT CONTENT -->
+    <div class="hero-left">
+        <p class="tag">✨ Premium Fashion & Lifestyle Collection</p>
+
+        <h1>
+          Modern Luxury
+<span>Smart Shopping for Every Category</span>
+        </h1>
+
+        <p class="desc">
+           Shop trending fashion items designed for comfort, style, and everyday elegance.
+        </p>
+
+        <a href="card.html" class="btn">Shop Now</a>
+
+        <div class="rating">
+            ⭐⭐⭐⭐⭐ <span>4.9 Customer Rating</span>
+        </div>
+    </div>
+
+    <!-- RIGHT SLIDER -->
+    <div class="hero-right">
+      <img id="slider" src="img/59bd6f5234a2e9d438cbad63e2ef3bd9.jpg">
+    </div>
+
+</section>
+<div class="categories" id="categories"></div>
+<div class="products" id="products"></div>
+<div class="pagination" id="pagination"></div>
+
+     <!-- 📄 Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>🛒 Avora</h3>
+                     <p>A trusted platform for curated products across multiple categories including fashion, beauty, electronics, and home essentials — offering quality, style, and value in one place.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul style="list-style: none;">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Legal</h3>
+                        <ul style="list-style: none;">
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Affiliate Disclosure</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Follow Us</h3>
+                        <div style="display: flex; gap: 1rem;">
+                           <ul style="list-style: none;">
+                            <li><a href="index.html"
+                                    style="color: #ccc; text-decoration: none;">Home</a></li>
+                            <li><a href="about.html"
+                                    style="color: #ccc; text-decoration: none;">About</a></li>
+                            <li><a href="card.html"
+                                    style="color: #ccc; text-decoration: none;">Shop</a></li>
+                            <li><a href="contact.html"
+                                    style="color: #ccc; text-decoration: none;">Contact</a></li>
+                        </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>
+    &copy; 2024 Avora. All rights reserved.
+    <strong>Disclosure:</strong> We may earn a small commission from purchases made through our links at no extra cost to you. Product prices and availability may change over time.
+</p>
+                </div>
+            </div>
+        </footer>
+<script>
+
+// =========================
+// 🔥 PRODUCTS DATA
+// =========================
+const products = [
+{
+  id: 1,
+  name: " Puffy Tote Bag for Women",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/71fHnRa10bL._AC_SX425_.jpg",
+  link: "https://a.co/d/0gvV8iP1"
+},
+{
+  id: 2,
+  name: "Gold Clutch Purses for Women Formal,Marble Acrylic Women's ",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/61wUoUjpIIL._AC_SY500_.jpg",
+  link: "https://a.co/d/06gBhBOy"
+},
+{
+  id: 3,
+  name: "STANLEY Quencher ProTour Flip Straw Tumbler ",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/51n3oagqV5L._AC_SX679_.jpg",
+  link: "https://a.co/d/00rLJJia"
+},
+{
+  id: 5,
+  name: "Dokotoo Women Summer Dresses 2026 Spaghetti Maxi Dress",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/81FZ7Cx4AvL._AC_SY500_.jpg",
+  link: "https://a.co/d/05S1SR7U",
+},
+{
+  id: 5,
+  name: "KUGUAOK Retro Rectangle Sunglasses Women and Men ",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/71HhrfOwBRL._AC_SY500_.jpg",
+  link: "https://a.co/d/02I5GcIQ",
+},
+{
+  id: 6,
+  name: "Womens 2 Piece Outfits Lounge Hoodie Sweatsuit Sets",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/51F5gxvoydL._AC_SY500_.jpg",
+  link: "https://a.co/d/0aa9T4RS",
+},
+{
+  id: 7,
+  name: "Starain Gold Flower Necklaces for Women Cute Cubic Zircon Tulip Flower Pendant Necklace Jewelry ",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/91Ng+yN+vJL._AC_SY500_.jpg",
+  link: "https://a.co/d/06jfnys4#"
+},
+{
+  id: 8,
+  name: "Teak Wood Meat Chopper, Ground Beef Masher, Chicken Shredder Tool, Hamburger Smasher",
+  category: "kitchen", 
+  image: "https://m.media-amazon.com/images/I/51CzRe4nGoL._AC_SX679_.jpg",
+  link: "https://a.co/d/0hfpZcPu"
+},
+{
+  id: 9,
+  name: "TNELTUEB Faux Olive Tree 6FT - Indoor Tall Artificial Olive Trees with Planter & Basket and Lights, Artificial Plants with Natural Wood .",
+  category: "home-kitchen", 
+  image: "https://m.media-amazon.com/images/I/71+XkOQqMlL._AC_SL1500_.jpg",
+  link: "https://a.co/d/0dUvX6NQ"
+},
+{
+  id: 10,
+  name: "10 Pack Wooden Utensils for Cooking, Wood Utensil Set for Kitchen",
+  category: "home-kitchen", 
+  image: "https://m.media-amazon.com/images/I/61yDkFFlPtS._AC_SL1100_.jpg",
+  link: "https://amzn.to/4tIkpv5"
+},
+{
+  id: 11,
+  name: "Flower Candle Warmer Lamp with Timer & Dimmer, Adjustable Height Candle Warmer, Mothers Day Birthday Gifts for Women",
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/61z-cMAGkqL._AC_SX522_.jpg",
+  link: "https://amzn.to/4dk03T7"
+},
+{
+   id: 12,
+  name: "Flower Candle Warmer Lamp with Timer & Dimmer, Adjustable Height Candle Warmer, Mothers Day Birthday Gifts for Women",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/71sWrE3Lk1L._SL1500_.jpg",
+  link: "https://a.co/d/03R0SSRt",
+},
+{
+   id: 13,
+  name: "e.l.f. Glow Reviver Lip Oil, Nourishing Tinted Lip Oil For A High-shine Finish.",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/31JN0usPAKL._SY300_SX300_QL70_FMwebp_.jpg",
+  link: "https://amzn.to/4n7wtDV",
+},
+{
+   id: 14,
+  name: "SKIN1004 Centella Travel Kit, Korean Skin Care Set with Toner, Moisturiser, Serum, Cleansing Oil & Cleanser, Travel Size Set .",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/81ZIWBosabL._SX425_.jpg",
+  link: "https://a.co/d/08mZMcLw",
+},
+{
+   id: 15,
+  name: "wet n wild Always Naked Palette, Nude Neutral Eye Makeup, Blendable, Warm And Cool Nude Pigments, Matte, Shimmer, Glitter, Creamy Smoothe.l.f. Glow Reviver Lip Oil, Nourishing Tinted Lip Oil For A High-shine Finish.",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/81pjdwZuaAL._SX425_.jpg",
+  link: "https://a.co/d/0hDr2rgu",
+},
+{
+   id: 16,
+  name: "KALOUR 72 Count Colored Pencils for Adult Coloring Books,",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/A1DesPQ9giL._AC_SX425_.jpg",
+  link: "https://a.co/d/02GPyPpi",
+},
+{
+     id: 17,
+  name: "Bubble Machine for Kids 3+-Automatic Bubble Blower.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71lwz-pMkYL._AC_SX679_.jpg",
+  link: "https://a.co/d/06NfsV0Y",
+},
+{
+     id: 18,
+  name: "Tiny Land Play Tent with Padded Mat & LED Lights, Kids Tent, Playhouse for Kids, Indoor Bed Tent for Toddler",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71MzfvZXz4L._AC_SX679_.jpg",
+  link: "https://a.co/d/00kCN5Is",
+
+},
+{
+     id: 19,
+  name: "Dancing Talking Cactus Baby Toys.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71ITpJQjdtL._AC_SX679_.jpg",
+  link: "https://a.co/d/0bhbP0SG",
+},
+{
+     id: 20,
+  name: "Baby Swings for Infants, Monamii Baby Swing.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/61urNEfegVL._SX425_.jpg",
+  link: "https://a.co/d/0eoUzQ8m",
+},
+
+{
+     id: 22,
+  name: "Electric Baby Swing for Infants and Toddlers, Portable Rocker with 5 Sway Speeds.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71Yqiqsex1L._SX425_.jpg",
+  link: "https://a.co/d/00h4AZCE",
+},
+{
+     id: 23,
+  name: "Magnetic Selfie Stick Tripod with Aluminum Strong Magnetic Holder for Magsafe, 360° Rotatable Travel Phone Tripod Stand",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/618JNIVFMbL._AC_SX522_.jpg",
+  link: "https://a.co/d/0h4nydrQ",
+},
+{
+     id: 24,
+  name: "Scenekoy Sculptural 65.5” Floor Lamp for Living Room Bedroom, Gold Leaf Finish & Resin Body, Pull Chains Switch Standing LampElectric Baby Swing for Infants and Toddlers, Portable Rocker with 5 Sway Speeds.",
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/71vQecfxOoL._AC_SX679_.jpg",
+  link: "https://a.co/d/08NXezX0",
+},
+{
+  id: 25,
+  name: "Vintage Farmhouse Floor Lamp with Nightlight, 65." ,
+  category: "home-kitchen", 
+   image: "https://m.media-amazon.com/images/I/81aev2JGWzL._AC_SX342_SY445_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/0b8rFKCo",
+},
+{
+  id: 26,
+  name: "YSAGi Leather Desk Pad Protector, Large Mouse Pad, Non-Slip PU Leather Desk Blotter, Waterproof Writing Pad for Office and Home" ,
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/61kcBA0URqL._AC_SY300_SX300_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/0biiAMbb",
+},
+{
+     id: 27,
+  name: "Food Processor and Blender Combo, 88 oz Food Chopper for Meat, Vegetable and Dough, 70 oz 700W Glass Jar Blender with 2 Speeds and Pulse for Smoothie, Nutrient Extractions, and More" ,
+  category: "home-kitchen", 
+   image: "https://m.media-amazon.com/images/I/81y4rX5p4pL._AC_SY300_SX300_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/04a7yC1r",
+},
+{
+     id: 28,
+  name: "AI Translation Earbuds Real Time 164 Languages Translator Ear Buds" ,
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/716ZVKVK29L._AC_SX425_.jpg",
+  link: "https://a.co/d/0ipzUMrc",
+},
+{
+     id: 29,
+  name: "KIKO Milano 3D Hydra Lip Gloss " ,
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/81VFe4MKUpL._SX522_.jpghttps://m.media-amazon.com/images/I/716ZVKVK29L._AC_SX425_.jpg",
+  link: "https://a.co/d/09IIeb0R",
+},
+{
+     id: 30,
+  name: "Christian Dior Dior Backstage Glow Face Pallete." ,
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/61nBDgCLn-L._SX425_.jpg",
+  link: "https://a.co/d/02PYxhJt",
+},
+{
+     id: 31,
+  name: "Nespresso Vertuo Next Coffee and Espresso Maker by De'Longhi, Matte Black" ,
+  category: "home-kitchen", 
+   image: "https://m.media-amazon.com/images/I/61KMplppx2L._AC_SX679_.jpg",
+  link: "https://a.co/d/0bLQPNrX",
+  
+
+},
+{
+     id: 32,
+  name: "tarte shape tape concealer  ",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/31czoNtoVSL._SX342_SY445_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/003MkD4c",
+  
+},
+{
+     id: 33,
+  name: "NYX PROFESSIONAL MAKEUP Bare With Me Concealer Serum,Beige." ,
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/71VJEewhs+L._SX425_.jpg",
+  link: "https://a.co/d/0gNu3iYL",
+   
+},
+];
+
+
+function normalizeCategory(cat){
+
+    cat = cat.toLowerCase().trim();
+
+    if(cat.includes("fashion")) return "fashion";
+
+    if(
+        cat.includes("beauty") ||
+        cat.includes("skincare") ||
+        cat.includes("makeup")
+    )
+        return "beauty";
+
+    if(
+        cat.includes("kitchen") ||
+        cat.includes("home") ||
+        cat.includes("crockery") ||
+        cat.includes("decor")
+    )
+        return "home-kitchen";
+
+    if(
+        cat.includes("electronics") ||
+        cat.includes("mobile") ||
+        cat.includes("laptop")
+    )
+        return "electronics";
+
+    if(
+        cat.includes("toy") ||
+        cat.includes("arts")
+    )
+        return "toys-arts";
+
+    return "other";
+}
+
+// apply mapping
+products.forEach(p => {
+    p.category = normalizeCategory(p.category);
+});
+
+
+// =========================
+// ⚙️ SETTINGS
+// =========================
+const perPage = 8;
+let currentPage = 1;
+let filteredProducts = [...products];
+
+const container = document.getElementById("products");
+const pagination = document.getElementById("pagination");
+const categoryContainer = document.getElementById("categories");
+
+
+const categories = [
+    "all",
+    "fashion",
+    "beauty",
+    "home-kitchen",
+    "electronics",
+    "toys-arts",
+    "other"
+];
+
+
+// =========================
+// 🎨 RENDER CATEGORIES
+// =========================
+function renderCategories(){
+    categoryContainer.innerHTML = "";
+
+    categories.forEach(cat => {
+
+        let label = cat;
+
+        if(cat === "beauty") label = "Beauty / Skincare";
+
+        categoryContainer.innerHTML += `
+        <button onclick="filterCategory('${cat}', this)">
+            ${label}
+        </button>`;
+    });
+
+    // auto active ALL
+    document.querySelector(".categories button").classList.add("active");
+}
+
+
+// =========================
+// 📦 DISPLAY PRODUCTS
+// =========================
+function displayProducts() {
+    container.innerHTML = "";
+
+    let start = (currentPage - 1) * perPage;
+    let end = start + perPage;
+
+    let items = filteredProducts.slice(start, end);
+
+    items.forEach(p => {
+        container.innerHTML += `
+        <div class="card">
+            <img src="${p.image}">
+            <div class="card-body">
+                <div class="title">${p.name}</div>
+                <button class="btn" onclick="window.open('${p.link}', '_blank')">
+                    Buy now
+                </button>
+            </div>
+        </div>`;
+    });
+}
+
+
+function displayProducts() {
+    container.innerHTML = "";
+
+    let start = (currentPage - 1) * perPage;
+    let end = start + perPage;
+
+    let items = filteredProducts.slice(start, end);
+
+    items.forEach(p => {
+        container.innerHTML += `
+        <div class="card" onclick="openProduct(${p.id})">
+            <img src="${p.image}">
+            <div class="card-body">
+                <div class="title">${p.name}</div>
+
+                <button class="btn"
+                onclick="event.stopPropagation(); window.open('${p.link}', '_blank')">
+                    Buy now
+                </button>
+            </div>
+        </div>`;
+    });
+}
+
+
+
+
+function openProduct(id){
+    localStorage.setItem("productId", id);
+    window.location.href = "product.html";
+}
+
+
+
+// =========================
+// 📄 PAGINATION
+// =========================
+function setupPagination() {
+    pagination.innerHTML = "";
+
+    let pages = Math.ceil(filteredProducts.length / perPage);
+
+    if(pages <= 1) return;
+
+    if(currentPage > 1){
+        pagination.innerHTML += `<button onclick="changePage(${currentPage-1})">Prev</button>`;
+    }
+
+    for(let i=1; i<=pages; i++){
+        pagination.innerHTML += `
+        <button class="${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+    }
+
+    if(currentPage < pages){
+        pagination.innerHTML += `<button onclick="changePage(${currentPage+1})">Next</button>`;
+    }
+}
+
+
+// =========================
+// 🔁 PAGE CHANGE
+// =========================
+function changePage(page){
+    currentPage = page;
+    displayProducts();
+    setupPagination();
+}
+
+
+
+
+
+//////filter category
+function filterCategory(category, btn){
+    currentPage = 1;
+
+    if(category === "all"){
+        filteredProducts = [...products];
+    } else {
+        filteredProducts = products.filter(p => p.category === category);
+    }
+
+    // 🔥 SORT A-Z (premium look)
+    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+
+    displayProducts();
+    setupPagination();
+
+    document.querySelectorAll('.categories button').forEach(b=>{
+        b.classList.remove('active');
+    });
+
+    if(btn){
+        btn.classList.add('active');
+    }
+}
+
+
+// =========================
+// 🚀 INIT
+// =========================
+renderCategories();
+displayProducts();
+setupPagination();
+
+
+
+
+
+// =========================
+// 🎞️ HERO SLIDER FIX
+// =========================
+const images = [
+    "https://i.pinimg.com/736x/b1/ad/8c/b1ad8cf6e427697a21f5e08be9e257ba.jpg",
+    "https://i.pinimg.com/736x/16/67/eb/1667eb4deb761dd44397c28a5d4d49f9.jpg",
+    "https://i.pinimg.com/1200x/2e/b0/c0/2eb0c0efced9de8fd884ad620f0fe564.jpg"
+];
+
+let i = 0;
+const slider = document.getElementById("slider");
+
+if(slider){
+
+    // default image (important)
+    slider.src = images[0];
+
+    // auto slide
+    setInterval(() => {
+
+        slider.style.opacity = 0;
+
+        setTimeout(() => {
+            i = (i + 1) % images.length;
+            slider.src = images[i];
+            slider.style.opacity = 1;
+        }, 400);
+
+    }, 3000);
+
+    // fallback (agar image fail ho jaye)
+    slider.onerror = function(){
+        this.src = "https://via.placeholder.com/500x400?text=Image+Error";
+    };
+}
+document.addEventListener("DOMContentLoaded", function(){
+
+    const menu = document.getElementById("menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+    const closeBtn = document.getElementById("close-btn");
+
+    menu.addEventListener("click", () => {
+        sidebar.classList.add("active");
+    });
+
+    closeBtn.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+    });
+
+});
+
+
+</script>
+<script src="sidebar.js"></script>
+</body>
+</html>

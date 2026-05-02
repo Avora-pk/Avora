@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Us - Avora | Connect With Us</title>
+        <meta name="description"
+            content="Get in touch with FalakHub. Send inquiry via WhatsApp, email or form. Fast response guaranteed!">
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+            <link rel="stylesheet" href="style.css">
+            <link rel="stylesheet" href="sidebar.css">
+        <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary: #8b5fbf;
+        --primary-dark: #6d3f9e;
+        --bg-primary: #f1e9ff;
+        --white: #ffffff;
+        --dark: #2d1b4e;
+        --text-light: #6b7280;
+        --shadow: 0 10px 30px rgba(139, 95, 191, 0.15);
+        --shadow-hover: 0 20px 40px rgba(139, 95, 191, 0.25);
+        --glass-bg: rgba(255, 255, 255, 0.25);
+        --glass-border: rgba(255, 255, 255, 0.18);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, var(--bg-primary) 0%, #e8d5ff 100%);
+        line-height: 1.6;
+        overflow-x: hidden;
+        color: var(--dark);
+    }
+
+    /* Navbar (from about.html) */
+    .navbar {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        z-index: 1000;
+        padding: 1rem 0;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-decoration: none;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        padding-bottom: 5px;
+    }
+
+    .nav-links a.active {
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .nav-links a.active::after, .nav-links a:hover::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero {
+        background: linear-gradient(rgba(139, 95, 191, 0.9), rgba(45, 27, 78, 0.9)), 
+                    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f1e9ff" width="1200" height="600"/><circle fill="%238b5fbf" opacity="0.1" cx="200" cy="150" r="100"/><circle fill="%236d3f9e" opacity="0.1" cx="1000" cy="400" r="150"/></svg>');
+        background-size: cover;
+        padding: 120px 0;
+        text-align: center;
+        color: white;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        animation: fadeInUp 1s ease;
+    }
+
+    .hero-content p {
+        font-size: 1.3rem;
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container */
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .section {
+        margin: 80px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: all 0.4s ease;
+        box-shadow: var(--shadow);
+    }
+
+    .glass-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: var(--shadow-hover);
+        border-color: var(--primary);
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .contact-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+    }
+
+    /* Form */
+    .glass-form {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--dark);
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--glass-border);
+        border-radius: 15px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-family: inherit;
+        font-size: 1rem;
+        color: var(--dark);
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(139, 95, 191, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+.whatsapp-btn, .cta-btn {
+        width: 100%;
+        padding: 1.25rem;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        border: none;
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+    .whatsapp-btn {
+        background: linear-gradient(135deg, #25D366, #128C7E);
+    }
+
+    .whatsapp-btn:hover, .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #25D366, #128C7E);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .whatsapp-float:hover {
+        transform: scale(1.1) translateY(-5px);
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* FAQ */
+    .faq-item {
+        background: white;
+        margin-bottom: 1rem;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .faq-question {
+        width: 100%;
+        padding: 1.5rem;
+        background: var(--glass-bg);
+        border: none;
+        text-align: left;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .faq-question:hover {
+        background: rgba(139, 95, 191, 0.1);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .faq-answer.active {
+        max-height: 200px;
+        padding: 0 1.5rem 1.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Success Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 2000;
+        backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: var(--shadow-hover);
+        max-width: 400px;
+        animation: modalPop 0.3s ease;
+    }
+
+    @keyframes modalPop {
+        from { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+        to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    </style>
+    </head>
+    <body>
+           <!-- 🏠 Navbar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    🛒 <span class="falak">Avora</span> 
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="card.html">Shop</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+
+
+<!-- ☰ Right Menu Button -->
+<div class="menu-toggle" id="menu-toggle">☰</div>
+
+<!-- 📱 Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span>🛒 Avora </span>
+        <div class="close-btn" id="close-btn">×</div>
+    </div>
+
+    <a href="index.html"> Home</a>
+    <a href="about.html">About</a>
+    <a href="card.html"> Shop</a>
+    <a href="contact.html"> Contact</a>
+</div>
+             
+       
+                
+               
+             
+            </div>
+        </nav>
+       
+
+        <!-- WhatsApp Form -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">💬 Send Inquiry</h2>
+                <div class="glass-form glass-card" style="max-width: 700px;">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>👤 Your Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>📧 Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>📱 Phone (Optional)</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label>💬 Message</label>
+                            <textarea id="message" rows="5" required
+                                placeholder="Tell us about your inquiry..."></textarea>
+                        </div>
+                        <button type="submit" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Send to Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+      
+
+        <!-- Floating WhatsApp -->
+      
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <i class="fas fa-check-circle"
+                    style="font-size: 4rem; color: #25D366; margin-bottom: 1rem;"></i>
+                <h2>Message Sent!</h2>
+                <p>Opening WhatsApp chat... Reply coming soon! 🚀</p>
+                <button onclick="closeModal()"
+                    style="padding: 12px 30px; background: var(--primary); color: white; border: none; border-radius: 25px; cursor: pointer;">Close</button>
+            </div>
+        </div>
+    <!-- 📄 Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>🛒 Avora</h3>
+                     <p>A trusted platform for curated products across multiple categories including fashion, beauty, electronics, and home essentials — offering quality, style, and value in one place.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul style="list-style: none;">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Legal</h3>
+                        <ul style="list-style: none;">
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Affiliate Disclosure</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Follow Us</h3>
+                        <div style="display: flex; gap: 1rem;">
+                           <ul style="list-style: none;">
+                            <li><a href="index.html"
+                                    style="color: #ccc; text-decoration: none;">Home</a></li>
+                            <li><a href="about.html"
+                                    style="color: #ccc; text-decoration: none;">About</a></li>
+                            <li><a href="card.html"
+                                    style="color: #ccc; text-decoration: none;">Shop</a></li>
+                            <li><a href="contact.html"
+                                    style="color: #ccc; text-decoration: none;">Contact</a></li>
+                        </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>
+    &copy; 2024 Avora. All rights reserved.
+    <strong>Disclosure:</strong> We may earn a small commission from purchases made through our links at no extra cost to you. Product prices and availability may change over time.
+</p>
+                </div>
+            </div>
+        </footer>
+        <script>
+        // WhatsApp Form Submit
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value || 'Not provided';
+            const message = document.getElementById('message').value;
+
+            const whatsappNumber = '92 332 2932358';
+            const whatsappMessage = `📩 NEW WEBSITE INQUIRY
+
+👤 Name: ${name}
+📧 Email: ${email}
+📱 Phone: ${phone}
+
+💬 Message:
+${message}
+
+🌐 Source: Falak Hub Website`;
+
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            // Show success modal
+            document.getElementById('successModal').style.display = 'block';
+            
+            // Open WhatsApp after short delay
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 1500);
+        });
+
+        // Copy Email
+        function copyEmail() {
+            navigator.clipboard.writeText('info@falakhub.com');
+            alert('📧 Email copied!');
+        }
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                answer.classList.toggle('active');
+                icon.style.transform = answer.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+        });
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Navbar Mobile Toggle (if needed)
+        const mobileToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+    </script>
+    <script src="sidebar.js"></script>
+    </body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Product Details</title>
+
+        <style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f6f0ff;
+}
+
+/* MAIN */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    padding:40px 20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+/* IMAGE */
+.product-img{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.product-img img{
+    width:100%;
+    max-width:300px;
+    border-radius:18px;
+    background:#fff;
+    padding:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* INFO */
+.product-info{
+    flex:1;
+    max-width:420px;
+}
+
+h2{
+    color:#2d1b4e;
+    margin-bottom:8px;
+}
+
+.short-desc{
+    color:#555;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+/* DESCRIPTION */
+.long-desc{
+    margin-top:10px;
+    padding:16px;
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 6px 16px rgba(0,0,0,0.08);
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:18px;
+    padding:12px;
+    border:none;
+    background:#8b5fbf;
+    color:#fff;
+    border-radius:10px;
+    cursor:pointer;
+    width:200px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#6d3f9e;
+}
+
+/* RELATED */
+.products{
+    display:grid;
+    gap:20px;
+    padding:20px;
+    grid-template-columns:repeat(2,1fr);
+}
+
+@media(min-width:768px){
+    .products{grid-template-columns:repeat(4,1fr);}
+}
+
+/* CARD */
+.card{
+    background:#fff;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.25s;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+/* IMAGE FIX */
+.card-img{
+    width:100%;
+    height:180px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f3f3f3;
+    padding:10px;
+}
+
+.card-img img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+/* CARD TEXT */
+.card-body{
+    padding:10px;
+    text-align:center;
+}
+
+.title{
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+        text-align:left;
+    }
+
+    .product-img img{
+        max-width:260px;
+    }
+
+    .btn{
+        width:100%;
+    }
+}
+.breadcrumb{
+    padding:15px 20px;
+    font-size:14px;
+    color:#666;
+}
+
+.breadcrumb a{
+    color:#8b5fbf;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.breadcrumb span{
+    margin:0 6px;
+    color:#999;
+}
+
+.breadcrumb a:hover{
+    text-decoration:underline;
+}
+</style>
+    </head>
+
+    <body>
+
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="container" id="productDetail"></div>
+
+        <h2 style="padding:20px;">Related Products</h2>
+        <div class="products" id="relatedProducts"></div>
+
+        <script>
+
+// =========================
+// 🔥 PRODUCTS DATA
+// =========================
+const products = [
+{
+  id: 1,
+  name: " Puffy Tote Bag for Women",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/71fHnRa10bL._AC_SX425_.jpg",
+  link: "https://a.co/d/0gvV8iP1",
+  desc: "TOPDesign Puffy Tote Bag for Women with Cup Holder & Laptop Compartment & Cosmetic Bag & Trolley Sleeve for Work, Travel"
+},
+{
+   id: 2,
+  name: "Gold Clutch Purses for Women Formal,Marble Acrylic Women's ",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/61wUoUjpIIL._AC_SY500_.jpg",
+  link: "https://a.co/d/06gBhBOy",
+  desc: "Gold Clutch Purses for Women Formal,Marble Acrylic Women's Evening Handbags Purse,Trendy Metal Handle Evening Purse,Clutch Bag 2025 for Wedding Party Causal"
+},
+{
+   id: 3,
+  name: "STANLEY Quencher ProTour Flip Straw Tumbler ",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/51n3oagqV5L._AC_SX679_.jpg",
+  link: "https://a.co/d/00rLJJia",
+  desc: "STANLEY Quencher ProTour Flip Straw Tumbler "
+},
+{
+  id: 4,
+  name: "Anti-Aging Face Moisturizer",
+  category: "skincare",
+  image: "https://m.media-amazon.com/images/I/51HJ2hDp5LL._SY300_SX300_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/test",
+  desc: "Moisturizer with Retinol & Hyaluronic Acid."
+},
+{
+  id: 5,
+  name: "KUGUAOK Retro Rectangle Sunglasses Women and Men ",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/71HhrfOwBRL._AC_SY500_.jpg",
+  link: "https://a.co/d/02I5GcIQ",
+  desc: "KUGUAOK Retro Rectangle Sunglasses Women and Men Vintage Small Square Sun Glasses UV Protection GlasseDokotoo Women Summer Dresses 2026 Spaghetti Strap Scoop Neck Smocked Ruffle Flowy Boho Maxi Dress"
+},
+{
+  id: 6,
+  name: "Womens 2 Piece Outfits Lounge Hoodie Sweatsuit Sets",
+  category: "fashion",
+  image: "https://m.media-amazon.com/images/I/51F5gxvoydL._AC_SY500_.jpg",
+  link: "https://a.co/d/0aa9T4RS",
+  desc: "AUTOMET Womens 2 Piece Outfits Lounge Hoodie Sweatsuit Sets Plus Size Fall Fashion Clothes Airport Travel Pants Tracksuits"
+},
+{
+   id: 7,
+  name: "Starain Gold Flower Necklaces for Women Cute Cubic Zircon Tulip Flower Pendant Necklace Jewelry ",
+  category: "fashion", // 
+  image: "https://m.media-amazon.com/images/I/91Ng+yN+vJL._AC_SY500_.jpg",
+  link: "https://a.co/d/06jfnys4#",
+  desc: "Starain Gold Flower Necklaces for Women Cute Cubic Zircon Tulip Flower Pendant Necklace Jewelry 18 inch Chain"
+},
+{
+  id: 8,
+  name: "Teak Wood Meat Chopper, Ground Beef Masher, Chicken Shredder Tool, Hamburger Smasher",
+  category: "kitchen", 
+  image: "https://m.media-amazon.com/images/I/51CzRe4nGoL._AC_SX679_.jpg",
+  link: "https://a.co/d/0hfpZcPu",
+   desc: "Teak Wood Meat Chopper, Ground Beef Masher, Chicken Shredder Tool, Hamburger Smasher, 10.5 Inch Multipurpose Kitchen Meat Masher"
+},
+
+{
+  id: 9,
+  name: "TNELTUEB Faux Olive Tree 6FT - Indoor Tall Artificial Olive Trees with Planter & Basket and Lights, Artificial Plants with Natural Wood Teak Wood Meat Chopper, Ground Beef Masher, Chicken Shredder Tool, Hamburger Smasher",
+  category: "home-kitchen", 
+  image: "https://m.media-amazon.com/images/I/71+XkOQqMlL._AC_SL1500_.jpg",
+  link: "https://a.co/d/0dUvX6NQ",
+   desc: "TNELTUEB Faux Olive Tree 6FT - Indoor Tall Artificial Olive Trees with Planter & Basket and Lights, Artificial Plants with Natural Wood Trunk and Realistic Fruits for Home Living Room Office Decor",
+},
+{
+  id: 10,
+  name: "10 Pack Wooden Utensils for Cooking, Wood Utensil Set for Kitchen",
+  category: "home-kitchen", 
+  image: "https://m.media-amazon.com/images/I/61yDkFFlPtS._AC_SL1100_.jpg",
+  link: "https://amzn.to/4tIkpv5",
+   desc: "10 Pack Wooden Utensils for Cooking, Wood Utensil Set for Kitchen, Wooden Cooking Utensils Set, Wooden Spoon Set for Cooking, Wooden Spatula Set for Cooking, Wooden Turner Set for Cooking, Wooden Salad Servers Set for Cooking"
+},
+{
+   id: 11,
+  name: "Flower Candle Warmer Lamp with Timer & Dimmer, Adjustable Height Candle Warmer, Mothers Day Birthday Gifts for Women",
+  category: "electronics", //
+   image: "https://m.media-amazon.com/images/I/61z-cMAGkqL._AC_SX522_.jpg",
+  link: "https://amzn.to/4dk03T7",
+   desc: "Flower Candle Warmer Lamp with Timer & Dimmer, Adjustable Height Candle Warmer, Mothers Day Birthday Gifts for Women Mom, House Warming New Home Decor, Wax Warmer with 2 Bulbs for Jar Candles"
+},
+{
+   id: 12,
+  name: "Anua Niacinamide 10 + TXA 4 Serum, Dark Spot Care, Hyaluronic Acid, Tranexamic Acid.",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/71sWrE3Lk1L._SL1500_.jpg",
+  link: "https://a.co/d/03R0SSRt",
+   desc: "Anua Niacinamide 10 + TXA 4 Serum, Dark Spot Care, Hyaluronic Acid, Tranexamic Acid, Lightweight & Hydrating All-in-One Daily Facial Serum for Glass Skin, Korean Skincare, 1.01 fl.oz"
+},
+{
+   id: 13,
+  name: "e.l.f. Glow Reviver Lip Oil, Nourishing Tinted Lip Oil For A High-shine Finish.",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/31JN0usPAKL._SY300_SX300_QL70_FMwebp_.jpg",
+  link: "https://amzn.to/4n7wtDV",
+   desc: "e.l.f. Glow Reviver Lip Oil, Nourishing Tinted Lip Oil For A High-shine Finish, Infused With Jojoba Oil, Vegan & Cruelty-free, Rose Envy"
+},
+{
+     id: 14,
+  name: "SKIN1004 Centella Travel Kit, Korean Skin Care Set with Toner, Moisturiser, Serum, Cleansing Oil & Cleanser, Travel Size Set .",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/81ZIWBosabL._SX425_.jpg",
+  link: "https://a.co/d/08mZMcLw",
+   desc: "SKIN1004 Centella Travel Kit, Korean Skin Care Set with Toner, Moisturiser, Serum, Cleansing Oil & Cleanser, Travel",
+},
+{
+     id: 15,
+  name: "wet n wild Always Naked Palette, Nude Neutral Eye Makeup, Blendable, Warm And Cool Nude Pigments, Matte, Shimmer, Glitter, Creamy Smoothe.l.f. Glow Reviver Lip Oil, Nourishing Tinted Lip Oil For A High-shine Finish.",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/81pjdwZuaAL._SX425_.jpg",
+  link: "https://a.co/d/0hDr2rgu",
+  desc:"wet n wild Always Naked Palette, Nude Neutral Eye Makeup, Blendable, Warm And Cool Nude Pigments, Matte, Shimmer, Glitter, Creamy Smooth Eyeshadow Palette for Everyday Natural Makeup Look, 0.28 oz"
+},
+{
+     id: 16,
+  name: "KALOUR 72 Count Colored Pencils for Adult Coloring Books,",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/A1DesPQ9giL._AC_SX425_.jpg",
+  link: "https://a.co/d/02GPyPpi",
+   desc:"KALOUR 72 Count Colored Pencils for Adult Coloring Books, Professional Artist Colored Pencils Set with Pencil Sharpener and Eraser, Non-toxic Coloring Pencils for Kids and Adults"
+},
+{
+     id: 17,
+  name: "Bubble Machine for Kids 3+-Automatic Bubble Blower.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71lwz-pMkYL._AC_SX679_.jpg",
+  link: "https://a.co/d/06NfsV0Y",
+   desc:"FLOVE Bubble Machine for Kids 3+-Automatic Bubble Blower with Adjustable Angle,5000+ Bubbles Per Minute,Portable Bubble Maker Toy for Boys Girls,Outdoor Party Wedding Easter Birthday Gifts (White 01)"
+},
+{
+     id: 18,
+  name: "Tiny Land Play Tent with Padded Mat & LED Lights, Kids Tent, Playhouse for Kids, Indoor Bed Tent for Toddler",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71MzfvZXz4L._AC_SX679_.jpg",
+  link: "https://a.co/d/00kCN5Is",
+   desc:"FLOVE Bubble Machine for Kids 3+-Automatic Bubble Blower with Adjustable Angle,5000+ Bubbles Per Minute,Portable Bubble Maker Toy for Boys Girls,Outdoor Party Wedding Easter Birthday Gifts (White 01)"
+},
+{
+     id: 19,
+  name: "Dancing Talking Cactus Baby Toys.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71ITpJQjdtL._AC_SX679_.jpg",
+  link: "https://a.co/d/0bhbP0SG",
+   desc:"Dancing Talking Cactus Baby Toys 0-6 3-6 6-12 12-18 Months, Toddler Boys Girls Gifts for 2 3 4 5 6 7 8 9 10 Month Old Baby Toy Singing Mimicking Recording Repeating What You Say with 120 English Songs"
+},
+{
+     id: 20,
+  name: "Baby Swings for Infants, Monamii Baby Swing.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/61urNEfegVL._SX425_.jpg",
+  link: "https://a.co/d/0eoUzQ8m",
+   desc:"Baby Swings for Infants, Monamii Baby Swing, Infant Swing with 5 Speeds, 10 Lullabies, Electric Swing for Baby, Indoor & Outdoor Use (Beige)"
+},
+{
+     id: 21,
+  name: "Papablic Baby Tongue Cleaner, Baby Oral Cleaner, Disposable Infant Mouth Cleaner Newborn.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/61LAZinZ6uL._AC_SX569_.jpg",
+  link: "https://a.co/d/0hq6VepE",
+   desc:"Papablic Baby Tongue Cleaner, Baby Oral Cleaner, Disposable Infant Mouth Cleaner Newborn, Upgrade Gum Cleaner with Paper Handle for Infants Ages 0-2 Years, 40 Pack"
+},
+{
+     id: 22,
+  name: "Electric Baby Swing for Infants and Toddlers, Portable Rocker with 5 Sway Speeds.",
+  category: "toys-arts", 
+   image: "https://m.media-amazon.com/images/I/71Yqiqsex1L._SX425_.jpg",
+  link: "https://a.co/d/00h4AZCE",
+   desc:"Electric Baby Swing for Infants and Toddlers, Portable Rocker with 5 Sway Speeds, 10 Lullabies, Electric Swing for Baby, Indoor & Outdoor Use (Beige)"
+},
+{
+     id: 23,
+  name: "Magnetic Selfie Stick Tripod with Aluminum Strong Magnetic Holder for Magsafe, 360° Rotatable Travel Phone Tripod Stand",
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/618JNIVFMbL._AC_SX522_.jpg",
+  link: "https://a.co/d/0h4nydrQ",
+   desc:"Magnetic Selfie Stick Tripod with Aluminum Strong Magnetic Holder for Magsafe, 360° Rotatable Travel Phone Tripod Stand"
+},
+{
+     id: 24,
+  name: "Scenekoy Sculptural 65.5” Floor Lamp for Living Room Bedroom, Gold Leaf Finish & Resin Body, Pull Chains Switch Standing LampElectric Baby Swing for Infants and Toddlers, Portable Rocker with 5 Sway Speeds.",
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/71vQecfxOoL._AC_SX679_.jpg",
+  link: "https://a.co/d/01MzzOvV",
+   desc:"Electric Baby Swing for Infants and Toddlers, Portable Rocker with 5 Sway Speeds, 10 Lullabies, Electric Swing for Baby, Indoor & Outdoor Use (Beige)"
+},
+{
+     id: 25,
+  name: "Vintage Farmhouse Floor Lamp with Nightlight, 65." ,
+  category: "home-kitchen", 
+   image: "https://m.media-amazon.com/images/I/81aev2JGWzL._AC_SX342_SY445_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/0b8rFKCo",
+   desc:"Vintage Farmhouse Floor Lamp with Nightlight, 65 Tall Standing Lamp with White Linen Fabric Shade, Antique Gold Finish, Elegant Reading Corner Light for Living Room, Bedroom, Office (Bulb Included)",
+
+},
+{
+     id: 26,
+  name: "YSAGi Leather Desk Pad Protector, Large Mouse Pad, Non-Slip PU Leather Desk Blotter, Waterproof Writing Pad for Office and Home" ,
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/61kcBA0URqL._AC_SY300_SX300_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/0biiAMbb",
+   desc:"YSAGi Leather Desk Pad Protector, Large Mouse Pad, Non-Slip PU Leather Desk Blotter, Waterproof Writing Pad for Office and Home",
+
+},
+
+{
+     id: 27,
+  name: "Food Processor and Blender Combo, 88 oz Food Chopper for Meat, Vegetable and Dough, 70 oz 700W Glass Jar Blender with 2 Speeds and Pulse for Smoothie, Nutrient Extractions, and More" ,
+  category: "home-kitchen", 
+   image: "https://m.media-amazon.com/images/I/81y4rX5p4pL._AC_SY300_SX300_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/04a7yC1r",
+   desc:"Food Processor and Blender Combo, 88 oz Food Chopper for Meat, Vegetable and Dough, 70 oz 700W Glass Jar Blender with 2 Speeds and Pulse for Smoothie, Nutrient Extractions, and More",
+
+},
+{
+     id: 28,
+  name: "AI Translation Earbuds Real Time 164 Languages Translator Ear Buds" ,
+  category: "electronics", 
+   image: "https://m.media-amazon.com/images/I/716ZVKVK29L._AC_SX425_.jpg",
+  link: "https://a.co/d/0ipzUMrc",
+   desc:"AI Translation Earbuds Real Time 164 Languages Translator Ear Buds",
+
+},
+{
+     id: 29,
+  name: "KIKO Milano 3D Hydra Lip Gloss " ,
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/81VFe4MKUpL._SX522_.jpghttps://m.media-amazon.com/images/I/716ZVKVK29L._AC_SX425_.jpg",
+  link: "https://a.co/d/09IIeb0R",
+   desc:"KIKO Milano 3D Hydra Lip Gloss – High Shine, Hydrating, Plumping, Non-Sticky, Moisturizing Lip Makeup",
+
+},
+{
+     id: 30,
+  name: "Christian Dior Dior Backstage Glow Face Pallete." ,
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/61nBDgCLn-L._SX425_.jpg",
+  link: "https://a.co/d/02PYxhJt",
+   desc:"Christian Dior Dior Backstage Glow Face Pallete - 004 Rose Gold Makeup Women 0.35 oz",
+
+},
+{
+     id: 31,
+  name: "Nespresso Vertuo Next Coffee and Espresso Maker by De'Longhi, Matte Black" ,
+  category: "home-kitchen", 
+   image: "https://m.media-amazon.com/images/I/61KMplppx2L._AC_SX679_.jpg",
+  link: "https://a.co/d/0bLQPNrX",
+   desc:"Nespresso Vertuo Next Coffee and Espresso Maker by De'Longhi, Matte Black",
+
+},
+{
+     id: 32,
+  name: "tarte shape tape concealer  ",
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/31czoNtoVSL._SX342_SY445_QL70_FMwebp_.jpg",
+  link: "https://a.co/d/003MkD4c",
+   desc:"tarte shape tape concealer – Full-Coverage Creaseless Soft Matte Finish, Brightening Under-Eye & Face Makeup, 16hr Longwear, Vegan & Cruelty-Free",
+
+},
+{
+     id: 33,
+  name: "NYX PROFESSIONAL MAKEUP Bare With Me Concealer Serum,Beige." ,
+  category: "Beauty / Skincare", 
+   image: "https://m.media-amazon.com/images/I/71VJEewhs+L._SX425_.jpg",
+  link: "https://a.co/d/0gNu3iYL",
+   desc:"NYX PROFESSIONAL MAKEUP Bare With Me Concealer Serum, Concealer Makeup For Up To 24Hr Hydration - Beige",
+
+},
+];
+
+// =========================
+// ⚠️ CATEGORY FIX (IMPORTANT)
+// =========================
+products.forEach(p => {
+    p.category = p.category.toLowerCase().trim() || "other";
+});
+
+// =========================
+// 🧠 DESCRIPTION
+// =========================
+function generateDescription(p){
+return `This ${p.name} is a high-quality ${p.category} product designed for daily use. It offers durability, comfort, and a great user experience.
+
+Perfect for modern lifestyles, this product combines style with functionality, making it a valuable addition to your routine.`;
+}
+
+// =========================
+// 📦 LOAD PRODUCT
+// =========================
+const id = localStorage.getItem("productId") || 1;
+const product = products.find(p => p.id == id);
+
+const container = document.getElementById("productDetail");
+
+container.innerHTML = `
+<div class="product-img">
+    <img src="${product.image}">
+</div>
+
+<div class="product-info">
+    <h2>${product.name}</h2>
+    <p class="short-desc">${product.desc}</p>
+
+    <div class="long-desc">
+        ${generateDescription(product)}
+    </div>
+
+    <button class="btn" onclick="window.open('${product.link}','_blank')">
+        Buy now
+    </button>
+</div>
+`;
+
+// =========================
+// 🔥 RELATED (FIXED)
+// =========================
+function showRelated(current){
+
+const box = document.getElementById("relatedProducts");
+
+// ✅ SAME CATEGORY FILTER
+let related = products.filter(p => 
+    p.id !== current.id &&
+    p.category === current.category
+).slice(0,4); // max 4
+
+box.innerHTML = "";
+
+// agar kuch na mile
+if(related.length === 0){
+    box.innerHTML = "<p style='padding:20px'>No related products found</p>";
+    return;
+}
+
+related.forEach(p=>{
+    box.innerHTML += `
+    <div class="card" onclick="openProduct(${p.id})">
+
+        <div class="card-img">
+            <img src="${p.image}">
+        </div>
+
+        <div class="card-body">
+            <div class="title">${p.name}</div>
+
+            <button class="btn"
+            onclick="event.stopPropagation(); window.open('${p.link}','_blank')">
+                Buy
+            </button>
+        </div>
+
+    </div>`;
+});
+}
+
+showRelated(product);
+
+// =========================
+// 🔁 OPEN PRODUCT
+// =========================
+function openProduct(id){
+    localStorage.setItem("productId", id);
+    location.reload();
+}
+
+
+// =========================
+// 🍞 BREADCRUMB
+// =========================
+const breadcrumb = document.getElementById("breadcrumb");
+
+function formatCategory(cat){
+    return cat.charAt(0).toUpperCase() + cat.slice(1);
+}
+
+breadcrumb.innerHTML = `
+<a href="index.html">Home</a>
+<span>›</span>
+
+<a href="card.html">Products</a>
+<span>›</span>
+
+<a href="card.html?category=${product.category}">
+    ${formatCategory(product.category)}
+</a>
+<span>›</span>
+
+<span>${product.name}</span>
+`;
+
+
+
+
+</script>
+
+    </body>
+</html>

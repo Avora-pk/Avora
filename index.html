@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Avora - Top Products & Best Prices</title>
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="sidebar.css">
+        
+       <style>
+        .item a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.text {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    color: #fff;
+    max-width: 500px;
+    z-index: 2;
+}
+
+.text h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.text p {
+    font-size: 17px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+/* Button */
+.text .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #8b5fbf, #6f42c1);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.text .btn:hover {
+    background: #0;
+    transform: scale(1.05);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .text {
+        left: 5%;
+        max-width: 90%;
+    }
+
+    .text h1 {
+        font-size: 28px;
+    }
+
+    .text p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 365px) {
+    .text h1 {
+        font-size: 22px;
+    }
+
+    .text p {
+        font-size: 12px;
+    }
+
+    .text .btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
+       </style>
+    </head>
+    <body>
+        <!-- 🏠 Navbar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    🛒 <span class="falak">Avora</span> 
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="card.html">Shop</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+
+
+<!-- ☰ Right Menu Button -->
+<div class="menu-toggle" id="menu-toggle">☰</div>
+
+<!-- 📱 Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span>🛒 Avora </span>
+        <div class="close-btn" id="close-btn">×</div>
+    </div>
+
+    <a href="index.html"> Home</a>
+    <a href="about.html">About</a>
+    <a href="card.html"> Shop</a>
+    <a href="contact.html"> Contact</a>
+</div>
+             
+       
+                
+               
+             
+            </div>
+        </nav>
+
+
+
+
+
+
+<section class="banner-fixed">
+
+    <div class="slider-fixed" id="mainSlider">
+
+      <div class="slide-fixed active">
+    <img src="https://t4.ftcdn.net/jpg/06/06/08/59/360_F_606085957_m7lE4bgggPgS8q3IzKcT6bTTIlx5Dy6U.jpg">
+
+    <div class="text">
+        <h1>Discover Trending Products</h1>
+        <p>Fashion, Beauty, Electronics & more — all in one place</p>
+
+        <a href="card.html" class="btn">Shop Now</a>
+    </div>
+</div>
+
+        <div class="slide-fixed">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9">
+            <div class="text">
+                <h1>Makeup Deals</h1>
+                <a href="card.html" class="shop-btn">Shop Now</a>
+            </div>
+        </div>
+
+        <div class="slide-fixed">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad">
+            <div class="text">
+                <h1>Perfume Sale</h1>
+                <a href="card.html" class="shop-btn">Shop Now</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- dots -->
+    <div class="dots" id="dots"></div>
+
+</section>
+
+
+
+
+
+
+<section class="category-section">
+    <h2 class="section-title">Shop by Category</h2>
+
+    <div class="category-grid">
+
+        <div class="category-item">
+            <a href="card.html">
+                <div class="circle">
+                    <img src="https://cdn-icons-png.flaticon.com/128/3659/3659898.png" alt="Electronics">
+                </div>
+                <h4>Electronics</h4>
+            </a>
+        </div>
+
+        <div class="category-item">
+            <a href="card.html">
+                <div class="circle">
+                    <img src="https://cdn-icons-png.flaticon.com/128/8863/8863863.png" alt="Fashion">
+                </div>
+                <h4>Fashion</h4>
+            </a>
+        </div>
+
+        <div class="category-item">
+            <a href="card.html">
+                <div class="circle">
+                    <img src="https://cdn-icons-png.flaticon.com/128/11495/11495819.png" alt="Home & Kitchen">
+                </div>
+                <h4>Home & Kitchen</h4>
+            </a>
+        </div>
+
+        <div class="category-item">
+            <a href="card.html">
+                <div class="circle">
+                    <img src="https://cdn-icons-png.flaticon.com/128/16779/16779303.png" alt="Beauty">
+                </div>
+                <h4>Beauty</h4>
+            </a>
+        </div>
+
+        <div class="category-item">
+            <a href="card.html">
+                <div class="circle">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2069/2069534.png" alt="Toys & Games">
+                </div>
+                <h4>Toys & Games</h4>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+<section class="lux-hero">
+
+  <div class="lux-container">
+
+    <!-- LEFT DESIGN -->
+    <div class="lux-left">
+
+      <div class="lux-shape"></div>
+
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348" class="lux-img img-a">
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" class="lux-img img-b">
+      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" class="lux-img img-c">
+
+      <div class="lux-badge">✔</div>
+
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="lux-right">
+
+      <span class="lux-small">About Us</span>
+
+      <h2>Your Journey to <br> Effortless Elegance</h2>
+
+      <p>
+        Discover premium beauty products designed to enhance your natural glow.
+        Feel confident with every look.
+      </p>
+
+      <!-- GREEN BAR -->
+      <div class="lux-stats">
+        <div><strong>24+</strong><span>Products</span></div>
+        <div><strong>2500+</strong><span>Happy Clients</span></div>
+        <div><strong>99%</strong><span>Satisfaction</span></div>
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- 🔥 Featured Products -->
+<section>
+    <h2 class="section-title">✨ Featured Products</h2>
+
+    <div class="featured-wrapper">
+        <div class="featured-track">
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://m.media-amazon.com/images/I/81FZ7Cx4AvL._AC_SY500_.jpg">
+                    <p>Fashion</p>
+                </a>
+            </div>
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://m.media-amazon.com/images/I/51ND1Iw+XAL._SY300_SX300_QL70_FMwebp_.jpg">
+                    <p>Beauty</p>
+                </a>
+            </div>
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://m.media-amazon.com/images/I/71sWrE3Lk1L._SL1500_.jpg">
+                    <p>Skincare</p>
+                </a>
+            </div>
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://m.media-amazon.com/images/I/81aev2JGWzL._AC_SX679_.jpg">
+                    <p>Home</p>
+                </a>
+            </div>
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://m.media-amazon.com/images/I/81txUI9Tf5L._AC_SY300_SX300_QL70_FMwebp_.jpg">
+                    <p>Kitchen</p>
+                </a>
+            </div>
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://cdn-icons-png.flaticon.com/128/3659/3659898.png">
+                    <p>Electronics</p>
+                </a>
+            </div>
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://m.media-amazon.com/images/I/71MzfvZXz4L._AC_SY300_SX300_QL70_FMwebp_.jpg">
+                    <p>Toys</p>
+                </a>
+            </div>
+
+            <div class="item">
+                <a href="card.html">
+                    <img src="https://m.media-amazon.com/images/I/81XVEdsksrL._AC_SY300_SX300_QL70_FMwebp_.jpg">
+                    <p>Arts</p>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        <!-- 📱 Product Detail Page -->
+        <section id="detailPage" class="section" style="display: none;">
+            <div class="container">
+                <div class="detail-breadcrumb">
+                    <a href="#" id="backToHome" class="cta-btn"
+                        style="margin-bottom: 2rem;">
+                        <i class="fas fa-arrow-left"></i> Back to Shop
+                    </a>
+                </div>
+                <div class="detail-main">
+                    <div class="detail-gallery-large">
+                        <div class="gallery-thumbs-large">
+                            <div class="thumb-large active" data-img="0">
+                                <img class="thumb-img-large" src>
+                            </div>
+                            <div class="thumb-large" data-img="1"><img
+                                    class="thumb-img-large" src></div>
+                            <div class="thumb-large" data-img="2"><img
+                                    class="thumb-img-large" src></div>
+                        </div>
+                        <img id="mainDetailImage" src class="main-detail-image"
+                            alt>
+                    </div>
+                    <div class="detail-info-large">
+                        <h1 id="detailTitleLarge"></h1>
+                        <div id="detailRatingLarge" class="detail-rating"></div>
+                        <div id="detailPriceLarge" class="detail-price"></div>
+                        <a id="detailAmazonLink" href="#" class="buy-btn"
+                            target="_blank"
+                            style="font-size: 1.2rem; padding: 1rem 2rem;">
+                            <i class="fab fa-amazon"></i> Buy on Amazon
+                        </a>
+                        <div id="detailSpecs"></div>
+                        <div id="detailReviews"></div>
+                        <div id="detailUrgency"></div>
+                    </div>
+                </div>
+                <div id="relatedProducts" class="section">
+                    <h3 class="section-title">Related Products</h3>
+                    <div class="products-grid" id="relatedGrid"></div>
+                </div>
+            </div>
+        </section>
+
+     <!-- ✅ Why Choose Us -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">🎯 Why Choose Us?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>🚚 Free & Fast Delivery</h3>
+                <p>Fast delivery service. Get your orders in 1-2 days!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>🔒 Secure Checkout</h3>
+                <p>100% safe checkout. No payment details needed here.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3>💰 Best Prices</h3>
+                <p>Real-time pricing. No hidden fees!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>⭐ Top Rated</h3>
+                <p>Only 4+ star products. Quality guaranteed!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h3>🔄 Easy Returns</h3>
+                <p>30-day hassle-free return policy applies.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-hand-point-up"></i>
+                </div>
+                <h3>🎯 Handpicked</h3>
+                <p>Curated by experts for best value.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="hero-slider">
+
+    <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+        <div class="content">
+            <h1>🔥 Mega Electronics Sale</h1>
+            <p>Up to 70% OFF on Trending Products</p>
+            <a href="card.html" class="btn">Shop Now</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="https://i.pinimg.com/736x/4f/0d/e4/4f0de4ccf25d201baadd7e2377e5b5b5.jpg">
+        <div class="content">
+            <h1>🎧 Premium Audio Gear</h1>
+            <p>Crystal Clear Sound Experience</p>
+            <a href="card.html" class="btn">Explore</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="https://i.pinimg.com/736x/4a/0d/07/4a0d07e2057e675681d930073064ee7f.jpg">
+        <div class="content">
+            <h1>📱 Smart Devices</h1>
+            <p>Latest Tech & Gadgets</p>
+            <a href="card.html" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+</section>
+     <section class="newsletter">
+    <div class="container">
+        <h2>📧 Get Best Deals First!</h2>
+        <p>Subscribe for exclusive deals & flash sales</p>
+
+        <form class="newsletter-form"
+              action="https://formspree.io/f/your_form_id"
+              method="POST"
+              style="max-width:500px;margin:auto;display:flex;gap:10px;">
+
+            <input type="email" 
+                   id="emailInput"
+                   name="email"
+                   placeholder="Enter email"
+                   required>
+
+            <button type="submit">
+                <i class="fas fa-paper-plane"></i> Subscribe
+            </button>
+
+        </form>
+    </div>
+</section>
+          <!-- 📄 Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>🛒 Avora</h3>
+                     <p>A trusted platform for curated products across multiple categories including fashion, beauty, electronics, and home essentials — offering quality, style, and value in one place.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul style="list-style: none;">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Legal</h3>
+                        <ul style="list-style: none;">
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Affiliate Disclosure</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Follow Us</h3>
+                        <div style="display: flex; gap: 1rem;">
+                           <ul style="list-style: none;">
+                            <li><a href="index.html"
+                                    style="color: #ccc; text-decoration: none;">Home</a></li>
+                            <li><a href="about.html"
+                                    style="color: #ccc; text-decoration: none;">About</a></li>
+                            <li><a href="card.html"
+                                    style="color: #ccc; text-decoration: none;">Shop</a></li>
+                            <li><a href="contact.html"
+                                    style="color: #ccc; text-decoration: none;">Contact</a></li>
+                        </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>
+    &copy; 2024 Avora. All rights reserved.
+    <strong>Disclosure:</strong> We may earn a small commission from purchases made through our links at no extra cost to you. Product prices and availability may change over time.
+</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- 🔍 Product Detail Modal -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="detail-gallery">
+                    <div class="gallery-thumbs">
+                        <div class="thumb active" data-img="1">
+                            <img src alt="Thumbnail" class="thumb-img">
+                        </div>
+                        <div class="thumb" data-img="2">
+                            <img src alt="Thumbnail" class="thumb-img">
+                        </div>
+                        <div class="thumb" data-img="3">
+                            <img src alt="Thumbnail" class="thumb-img">
+                        </div>
+                    </div>
+                    <div style="position: relative; overflow: hidden;">
+                        <img id="mainProductImage" src alt="Main product image"
+                            class="main-image">
+                    </div>
+                </div>
+                <div class="detail-info">
+                    <h1 id="detailTitle" class="detail-title"></h1>
+                    <div id="detailRating" class="detail-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(127 reviews)</span>
+                    </div>
+                    <div id="detailPrice" class="detail-price"></div>
+                    <div id="detailDescription"></div>
+                    <a href="#" id="detailBuyBtn" class="buy-btn"
+                        target="_blank">
+                        <i class="fab fa-amazon"></i>
+                        Buy on Amazon
+                    </a>
+                    <div class="urgency">
+                        <i class="fas fa-bolt"></i>
+                        Limited time deal - Save 25%!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            
+        // 🔥 Complete JavaScript - Advanced Features
+
+        // 📱 Mobile Menu Toggle
+        const mobileToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        });
+
+    // 🔍 Search Functionality
+        const searchInput = document.querySelector('.search-input');
+        
+        let productsData = [];
+        let currentProducts = [];
+        let currentPage = 1;
+        const settings = {
+            productsPerPage: 8
+        };
+
+        // 🛒 Load from products.json
+        // Auto load products on page start
+        async function loadProducts() {
+            try {
+                const response = await fetch('products.json');
+                productsData = await response.json();
+                console.log(`📦 Loaded ${productsData.length} products from JSON ✅`);
+                renderProducts(productsData);
+                attachFilterListeners();
+            } catch (error) {
+                console.error('❌ JSON Error:', error);
+                productsData = [];
+            }
+        }
+
+        // Start app
+        window.addEventListener('DOMContentLoaded', loadProducts);
+
+        // Filter/Search trigger
+        function filterProducts() {
+            currentPage = 1;
+            const filtered = applyFiltersAndSort();
+            renderProducts(filtered);
+        }
+
+        // Attach listeners once loaded
+        function attachFilterListeners() {
+            const filters = ['categoryFilter', 'priceSlider', 'rating4', 'rating45', 'sortFilter'];
+            filters.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('change', filterProducts);
+            });
+            if (searchInput) searchInput.addEventListener('input', filterProducts);
+            document.getElementById('priceSlider').addEventListener('input', updatePriceDisplay);
+        }
+
+        function updatePriceDisplay() {
+            const slider = document.getElementById('priceSlider');
+            const min = document.getElementById('priceMin');
+            const max = document.getElementById('priceMax');
+            min.textContent = 0;
+            max.textContent = slider.value;
+        }
+        }
+
+        // Call filterProducts in renderProducts to apply filters
+        function renderProducts() {
+            const filtered = applyFiltersAndSort();
+            renderProducts(filtered);
+        }
+
+        // 🧹 CLEANUP: Remove duplicate data - use JSON only
+
+        // ⭐⭐⭐⭐⭐ MISSING FUNCTIONS DEFINITIONS ⭐⭐⭐⭐⭐
+        function generateStars(rating) {
+            let html = '';
+            for(let i = 1; i <= 5; i++) {
+                if(i <= Math.floor(rating)) html += '<i class="fas fa-star"></i>';
+                else if(i === Math.ceil(rating) && rating % 1 >= 0.5) html += '<i class="fas fa-star-half-alt"></i>';
+                else html += '<i class="far fa-star"></i>';
+            }
+            return `<div class="stars">${html}</div>`;
+        }
+
+        function renderPagination(totalProducts) {
+            const totalPages = Math.ceil(totalProducts / settings.productsPerPage);
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            const prev = document.createElement('button');
+            prev.className = 'page-btn';
+            prev.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prev.onclick = () => currentPage > 1 && (currentPage--, renderProducts());
+            pagination.appendChild(prev);
+
+            for(let i = 1; i <= Math.min(5, totalPages); i++) {
+                const btn = document.createElement('button');
+                btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                btn.textContent = i;
+                btn.onclick = () => (currentPage = i, renderProducts());
+                pagination.appendChild(btn);
+            }
+
+            const next = document.createElement('button');
+            next.className = 'page-btn';
+            next.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            next.onclick = () => currentPage < totalPages && (currentPage++, renderProducts());
+            pagination.appendChild(next);
+
+            const info = document.createElement('span');
+            info.style.marginLeft = '20px';
+            info.style.color = '#6b7280';
+            info.textContent = `Page ${currentPage} of ${Math.ceil(totalProducts / settings.productsPerPage)}`;
+            pagination.appendChild(info);
+        }
+
+        function startCountdowns() {
+            productsData.forEach(product => {
+                const timer = document.getElementById(`timer-${product.id}`);
+                if(timer) {
+                    let time = 168;
+                    const interval = setInterval(() => {
+                        const mins = Math.floor(time/60).toString().padStart(2,'0');
+                        const secs = (time%60).toString().padStart(2,'0');
+                        timer.textContent = `${mins}:${secs}`;
+                        if(--time <= 0) {
+                            clearInterval(interval);
+                            timer.textContent = 'SOLD OUT';
+                        }
+                    }, 1000);
+                }
+            });
+        }
+        // ⭐⭐⭐⭐⭐ END MISSING FUNCTIONS ⭐⭐⭐⭐⭐
+
+function applyFiltersAndSort() {
+            if (productsData.length === 0) return [];
+            
+            let filtered = [...productsData];
+
+            // Category
+            const category = document.getElementById('categoryFilter')?.value;
+            if (category && category !== 'All Categories') {
+                filtered = filtered.filter(p => p.category === category);
+            }
+
+            // Price slider
+            const maxPrice = parseInt(document.getElementById('priceSlider')?.value || 150);
+            filtered = filtered.filter(p => {
+                const pPrice = parseFloat(p.price.replace('$', ''));
+                return pPrice <= maxPrice;
+            });
+
+            // Rating checkboxes
+            if (document.getElementById('rating4').checked) {
+                filtered = filtered.filter(p => p.rating >= 4);
+            }
+            if (document.getElementById('rating45').checked) {
+                filtered = filtered.filter(p => p.rating >= 4.5);
+            }
+
+            // Search
+            const search = searchInput.value.toLowerCase().trim();
+            if (search) {
+                filtered = filtered.filter(p => 
+                    p.title.toLowerCase().includes(search) || 
+                    p.description.toLowerCase().includes(search)
+                );
+            }
+
+            // Sort
+            const sort = document.getElementById('sortFilter')?.value || 'Popularity';
+            switch (sort) {
+                case 'Price: Low to High':
+                    filtered.sort((a, b) => parseFloat(a.price.replace('$', '')) - parseFloat(b.price.replace('$', '')));
+                    break;
+                case 'Price: High to Low':
+                    filtered.sort((a, b) => parseFloat(b.price.replace('$', '')) - parseFloat(a.price.replace('$', '')));
+                    break;
+                case 'Latest':
+                    filtered.sort((a, b) => b.id - a.id);
+                    break;
+                case 'Best Rated':
+                    filtered.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'Popularity':
+                default:
+                    filtered.sort((a, b) => (b.boughtToday || 0) - (a.boughtToday || 0));
+            }
+
+            return filtered;
+        }
+
+        // TEMP renderProducts to show ALL cards on shop page (user request)
+        function renderProducts(filteredProducts = productsData) {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) {
+                console.error('❌ productsGrid not found');
+                return;
+            }
+
+            grid.innerHTML = '';
+
+            if (!filteredProducts || filteredProducts.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-light);"><i class="fas fa-search" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></i><h3>No products found</h3><p>Try adjusting your filters</p></div>';
+                return;
+            }
+
+            // Show ALL products (no pagination)
+            filteredProducts.forEach(product => {
+                const card = createProductCard(product);
+                grid.appendChild(card);
+            });
+
+            console.log(`📦 Showing ${filteredProducts.length}/${productsData.length} products`);
+            startCountdowns();
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.productId = product.id;
+            
+            const stars = generateStars(product.rating);
+            const badgeHTML = product.badge ? `<div class="badge badge-${product.badge.replace('-', '-')}">${product.badge.toUpperCase().replace('-', ' ')}</div>` : '';
+            const discountBadge = product.discount ? `<div class="save-badge">${product.discount} OFF</div>` : '';
+            const trustSignals = `
+                <div class="trust-signals">
+                    <div class="trust-item"><i class="fas fa-check-circle"></i> Amazon</div>
+                    <div class="trust-item"><i class="fas fa-star"></i> Handpicked</div>
+                </div>
+            `;
+
+            const reviewCount = product.reviews ? product.reviews.length : Math.floor(Math.random()*200+50);
+            const urgency = product.stock < 5 ? `<div class="urgency"><i class="fas fa-exclamation-triangle"></i> Only ${product.stock} left!</div>` : '';
+
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.title}" loading="lazy">
+                    ${badgeHTML}
+                    ${discountBadge}
+                    ${trustSignals}
+                    <div class="quick-view"><i class="fas fa-eye"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-rating">${stars}<span>(${reviewCount} reviews)</span></div>
+                    <div class="price">${product.price}${product.originalPrice ? `<span class="original-price">${product.originalPrice}</span>` : ''}</div>
+                    ${urgency}
+                    <div class="timer"><i class="fas fa-clock"></i> <span id="timer-${product.id}">02:48</span></div>
+                    <div class="cta-row">
+                        <a href="${product.amazonLink}" class="buy-btn" target="_blank">
+                            <i class="fab fa-amazon"></i> Buy on Amazon
+                        </a>
+                        <button class="quick-btn"><i class="fas fa-eye"></i></button>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                        <button class="compare-btn"><i class="fas fa-balance-scale"></i></button>
+                    </div>
+                </div>
+            `;
+
+            // Full card clickable → Detail Page
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('a') && !e.target.closest('button')) {
+                    showDetailPage(product);
+                }
+            });
+
+            return card;
+        }
+
+        // 🧮 Pagination
+        function renderPagination(totalProducts) {
+            const totalPages = Math.ceil(totalProducts / settings.productsPerPage);
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            // Previous
+            const prev = document.createElement('button');
+            prev.className = 'page-btn';
+            prev.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prev.onclick = () => currentPage > 1 && (currentPage--, renderProducts());
+            pagination.appendChild(prev);
+
+            // Pages
+            for(let i = 1; i <= Math.min(5, totalPages); i++) {
+                const btn = document.createElement('button');
+                btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                btn.textContent = i;
+                btn.onclick = () => (currentPage = i, renderProducts());
+                pagination.appendChild(btn);
+            }
+
+            // Next
+            const next = document.createElement('button');
+            next.className = 'page-btn';
+            next.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            next.onclick = () => currentPage < totalPages && (currentPage++, renderProducts());
+            pagination.appendChild(next);
+
+            // Total info
+            const info = document.createElement('span');
+            info.style.marginLeft = '20px';
+            info.style.color = '#6b7280';
+            info.textContent = `Page ${currentPage} of ${totalPages}`;
+            pagination.appendChild(info);
+        }
+
+        // ⭐ Stars
+        function generateStars(rating) {
+            let html = '';
+            for(let i = 1; i <= 5; i++) {
+                if(i <= Math.floor(rating)) html += '<i class="fas fa-star"></i>';
+                else if(i === Math.ceil(rating) && rating % 1 >= 0.5) html += '<i class="fas fa-star-half-alt"></i>';
+                else html += '<i class="far fa-star"></i>';
+            }
+            return `<div class="stars">${html}</div>`;
+        }
+
+        // ⏱️ Countdowns
+        function startCountdowns() {
+            productsData.forEach(product => {
+                const timer = document.getElementById(`timer-${product.id}`);
+                if(timer) {
+                    let time = 168;
+                    const interval = setInterval(() => {
+                        const mins = Math.floor(time/60).toString().padStart(2,'0');
+                        const secs = (time%60).toString().padStart(2,'0');
+                        timer.textContent = `${mins}:${secs}`;
+                        if(--time <= 0) {
+                            clearInterval(interval);
+                            timer.textContent = 'SOLD OUT';
+                        }
+                    }, 1000);
+                }
+            });
+        }
+
+        // 🔍 FULL MODAL POPULATION
+        // 🔥 FULL DETAIL PAGE (Step 4)
+        function showDetailPage(product) {
+            // Toggle pages
+            document.getElementById('shop').style.display = 'none';
+            document.getElementById('detailPage').style.display = 'block';
+
+            // Breadcrumb
+            document.querySelector('.detail-breadcrumb a').textContent = `Home / ${product.category || 'Uncategorized'} / ${product.title}`;
+            
+            // Title & Basic Info
+            document.getElementById('detailTitleLarge').textContent = product.title;
+            document.getElementById('detailRatingLarge').innerHTML = generateStars(product.rating);
+            document.getElementById('detailPriceLarge').innerHTML = `${product.price}${product.originalPrice ? `<span class="original-price">${product.originalPrice}</span>` : ''}`;
+            document.getElementById('detailAmazonLink').href = product.amazonLink;
+
+            // Gallery (reuse modal logic)
+            const thumbsContainer = document.querySelector('.gallery-thumbs-large');
+            thumbsContainer.innerHTML = '';
+            (product.images || [product.image]).slice(0,3).forEach((img, index) => {
+                const thumb = document.createElement('div');
+                thumb.className = `thumb-large ${index === 0 ? 'active' : ''}`;
+                thumb.dataset.img = index;
+                thumb.innerHTML = `<img src="${img}" class="thumb-img-large" alt="Thumb ${index}">`;
+                thumbsContainer.appendChild(thumb);
+            });
+            document.getElementById('mainDetailImage').src = product.images ? product.images[0] : product.image;
+
+            // Gallery handlers
+            document.querySelectorAll('.thumb-large').forEach(thumb => {
+                thumb.onclick = () => {
+                    document.querySelectorAll('.thumb-large').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                    document.getElementById('mainDetailImage').src = product.images[thumb.dataset.img];
+                };
+            });
+
+            // Specs
+            const specsEl = document.getElementById('detailSpecs');
+            specsEl.innerHTML = '<h3>📋 Specifications</h3><ul>';
+            (product.specs || []).slice(0,6).forEach(spec => {
+                specsEl.innerHTML += `<li><span>${spec.name}</span><span>${spec.value}</span></li>`;
+            });
+            specsEl.innerHTML += '</ul>';
+
+            // Reviews
+            const reviewsEl = document.getElementById('detailReviews');
+            reviewsEl.innerHTML = '<h3>⭐ Customer Reviews</h3>';
+            (product.reviews || []).slice(0,3).forEach(review => {
+                reviewsEl.innerHTML += `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>${review.name}</strong>
+                            <div class="review-stars">${generateStars(review.rating)}</div>
+                        </div>
+                        <p>"${review.comment}"</p>
+                        <small>${review.date}</small>
+                    </div>`;
+            });
+            if (!product.reviews || product.reviews.length === 0) {
+                reviewsEl.innerHTML += '<p>No reviews yet. Be the first!</p>';
+            }
+
+            // Urgency
+            const urgencyEl = document.getElementById('detailUrgency');
+            urgencyEl.innerHTML = `
+                <div class="urgency"><i class="fas fa-fire"></i> ${product.boughtToday || 0}+ bought today</div>
+                ${product.stock < 5 ? `<div class="urgency"><i class="fas fa-exclamation-triangle"></i> Only ${product.stock} left in stock!</div>` : ''}
+            `;
+
+            // Related Products
+            const relatedGrid = document.getElementById('relatedGrid');
+            relatedGrid.innerHTML = '';
+            const related = productsData.filter(p => p.category === product.category && p.id !== product.id).slice(0,4);
+            related.forEach(rel => {
+                const miniCard = createProductCard(rel).cloneNode(true);
+                miniCard.querySelector('.cta-row').innerHTML = `<a href="${rel.amazonLink}" class="buy-btn" target="_blank">Buy now</a>`;
+                relatedGrid.appendChild(miniCard);
+            });
+
+            // Back button
+            document.getElementById('backToHome').onclick = () => {
+                document.getElementById('shop').style.display = 'block';
+                document.getElementById('detailPage').style.display = 'none';
+            };
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function closeModal(modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 🚀 All Features Start
+        function startAllFeatures() {
+            console.log('✅ All features started!');
+            startCountdowns();
+        }
+
+        // 🎛️ EASY CONTROLS
+        window.changeCardsPerPage = function(num) {
+            settings.productsPerPage = num;
+            currentPage = 1;
+            renderProducts();
+            console.log(`📊 Changed to ${num} cards per page`);
+        };
+
+        window.addProduct = function(newProduct) {
+            newProduct.id = Date.now();
+            productsData.push(newProduct);
+            renderProducts();
+            console.log('➕ Added new product!');
+        };
+
+        // Debug - Check if working
+        console.log('🔥 Amazon Affiliate Site Loaded Successfully!');
+        console.log('📦 Total Products:', productsData.length);
+        console.log('🎛️ Use: changeCardsPerPage(12) or addProduct({...})');
+        
+
+        
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slides = document.querySelectorAll(".slide-fixed");
+    const timings = [3000, 2000, 3000]; // 3s, 2s, 3s
+    let index = 0;
+
+    function showSlide() {
+        slides.forEach(slide => slide.classList.remove("active"));
+        slides[index].classList.add("active");
+
+        setTimeout(() => {
+            index = (index + 1) % slides.length;
+            showSlide();
+        }, timings[index]);
+    }
+
+    showSlide();
+});
+
+
+
+
+
+
+
+
+    </script>
+   <script src="sidebar.js"></script>
+    </body>
+</html>
